@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template System Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar h2 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+        
+        #template-preview-area {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .template-thumbnail {
+            width: 100%;
+            height: auto;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .template-thumbnail:hover {
+            border-color: #4CAF50;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .canvas-container {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        #myCanvas {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .controls {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar with templates -->
+        <div class="sidebar">
+            <h2>Template Library</h2>
+            <div id="template-preview-area"></div>
+        </div>
+        
+        <!-- Canvas area -->
+        <div class="canvas-container">
+            <h2>Canvas</h2>
+            <canvas id="myCanvas" width="800" height="600"></canvas>
+            <div class="controls">
+                <button onclick="clearCanvas()">Clear Canvas</button>
+                <button onclick="exportCanvas()">Export Image</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+    
+    <!-- Your generated template arrays -->
+    <!-- Replace these with your actual generated files -->
+    <script>
+        // Example template array structure
+        // Replace with your actual generated template arrays
+        const TemplatesVertical = [
+            {
+                name: "template1",
+                svg: "<?xml version=\"1.0\" encoding=\"UTF-8\"?><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\"><rect x=\"10\" y=\"10\" width=\"780\" height=\"580\" stroke=\"black\" fill=\"none\"/></svg>"
+            },
+            // Add more templates here
+        ];
+    </script>
+    
+    <!-- Template System -->
+    <script src="TEMPLATE_SYSTEM_STANDALONE.js"></script>
+    
+    <!-- Main script -->
+    <script>
+        // Initialize Fabric.js canvas
+        const canvas = new fabric.Canvas('myCanvas', {
+            backgroundColor: 'white',
+            selection: true
+        });
+        
+        // Initialize template system
+        const templateSystem = new TemplateSystem({
+            canvas: canvas,
+            containerId: 'template-preview-area',
+            templates: TemplatesVertical, // Your template array
+            margin: 20,
+            onTemplateLoad: (template, objects) => {
+                console.log('Template loaded:', template.name);
+                console.log('Objects created:', objects.length);
+            }
+        });
+        
+        // Helper functions
+        function clearCanvas() {
+            canvas.clear();
+            canvas.backgroundColor = 'white';
+            canvas.renderAll();
+        }
+        
+        function exportCanvas() {
+            const dataURL = canvas.toDataURL({
+                format: 'png',
+                quality: 1.0
+            });
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = 'canvas-export.png';
+            link.href = dataURL;
+            link.click();
+        }
+    </script>
+</body>
+</html>
+
