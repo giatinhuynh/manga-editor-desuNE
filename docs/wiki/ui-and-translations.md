@@ -33,4 +33,4 @@ Shared interface pieces (menus, toasts, loading overlay, image controls, tooltip
 ## Known quirks
 
 - German is offered in `index.html`, but `json_js/01_trans_de.js` is a missing file. `loadJsResource` in `js/ui/imagePromptHelper/image-prompt-helper.js` builds that name from the language it is asked to load.
-- The "Support Language" feature list in `README.md` omits Thai and German, but the language menu in `index.html` offers both.
+- The **Multilingual Support** item under "Features" in `README.md` omits Thai and German, but the language menu in `index.html` offers both.
