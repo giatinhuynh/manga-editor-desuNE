@@ -18,11 +18,13 @@ Each folder or file has one owning page. A more specific row overrides the row f
 
 | Path | Owning page |
 | --- | --- |
+| `.sdlc/` | [App shell](app-shell.md) |
 | `01_build/` | [Panels and templates](panels-and-templates.md) |
 | `02_images_svg/` | [Panels and templates](panels-and-templates.md) |
 | `03_images/` | [App shell](app-shell.md) |
 | `comufyUI/` | [AI generation](ai-generation.md) |
 | `css/` | [App shell](app-shell.md) |
+| `docs/` | This index, for the wiki. `docs/adr/` has the [decision records](../adr/README.md) |
 | `font/` | [App shell](app-shell.md) |
 | `html/` | [App shell](app-shell.md) |
 | `js/` | Split by the rows below |

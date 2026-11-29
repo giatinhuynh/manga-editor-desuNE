@@ -19,6 +19,7 @@
 - `manifest.json`: web app manifest, with icons from `03_images/icon/`.
 - `99_server.py`: a Python static file server on port 8000. It serves the current working folder, so run it from the repo root. It listens on all network interfaces and sends `Access-Control-Allow-Origin: *`, which allows any origin. It also disables caching.
 - `99_server.bat`: see Known quirks.
+- `.sdlc/config.yaml`: the board's verify settings. Its one step, `syntax`, runs `node --check` on `service-worker.js` and each JavaScript file under `js/`. It checks syntax only and is not part of the app.
 - `scripts/MangaMakerUI.py`: adds the "SP-MangaEditer" tab to a WebUI. The tab shows a notice that extension support has ended and gives the path to `index.html`.
 - `third/`: library copies kept in the repo, such as Fabric.js, i18next, localforage and LZ4. `third/GoogleAnalytics/googleAnalytics.js` is the Google Analytics script.
 - `css/`: stylesheets, with component styles in `css/core/` and `css/ui/`.
