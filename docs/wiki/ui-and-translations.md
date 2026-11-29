@@ -11,14 +11,14 @@ Shared interface pieces (menus, toasts, loading overlay, image controls, tooltip
 - `js/ui/canvas-object-menu.js`: the menu for the selected canvas object.
 - `js/ui/toast.js` and `js/ui/overlay-progress.js`: `createToast`, `createToastError` and `OP_showLoading`.
 - `js/ui/controle/`: object controls (`updateControls`), GLFX filter controls, FPS and coordinate display. `js/ui/glfx-ui.js` builds the GLFX interface.
-- `js/ui/util/`: show, hide and selection helpers, Tagify helpers, and `mode-change.js` (tool mode globals, cursors and theme). `initializeMode` applies dark mode. The toggle's list item in `index.html` is hidden, and the light mode branch of `toggleMode` is commented out; the reason is not recorded.
+- `js/ui/util/`: show, hide and selection helpers, Tagify helpers, and `js/ui/util/mode-change.js` (tool mode globals, cursors and theme). `initializeMode` applies dark mode. The toggle's list item in `index.html` is hidden, and the light mode branch of `toggleMode` is commented out; the reason is not recorded.
 - `js/ui/prompt-manager.js`: the window for editing prompts.
 - `js/ui/custom-html-component.js`: custom slider behavior.
 - `js/ui/ai/auto-prompt-ui.js`: prompt panels such as `showT2IPrompts` ([AI generation](ai-generation.md)).
 - `js/ui/font/user-font-manager.js`: the user font window, `fmUserFontManager` ([fonts](app-shell.md)).
-- `js/ui/third/`: despite the folder name, `i18next.js` holds the app's translation strings and setup. `intro.js` and `tippy.js` set up the tour and tooltips. `js/ui/third/base-translation/` has one base string file per language.
-- `js/ui/imagePromptHelper/`: the prompt helper. `hc-image-prompt-helper.js` is its HTML, `prompt-helper.js` its floating window, and `image-prompt-helper.js` its data and tag logic.
-- `json_js/`: scripts loaded on demand by the prompt helper. `00_base.js` and `00_prompt_*_base.js` hold tag data for SDXL and Pony; `01_trans_*.js` hold the helper's UI strings.
+- `js/ui/third/`: despite the folder name, `js/ui/third/i18next.js` holds the app's translation strings and setup. `js/ui/third/intro.js` and `js/ui/third/tippy.js` set up the tour and tooltips. `js/ui/third/base-translation/` has one base string file per language.
+- `js/ui/imagePromptHelper/`: the prompt helper. `js/ui/imagePromptHelper/hc-image-prompt-helper.js` is its HTML, `js/ui/imagePromptHelper/prompt-helper.js` its floating window, and `js/ui/imagePromptHelper/image-prompt-helper.js` its data and tag logic.
+- `json_js/`: scripts loaded on demand by the prompt helper. `json_js/00_base.js` and `json_js/00_prompt_*_base.js` hold tag data for SDXL and Pony; `json_js/01_trans_*.js` hold the helper's UI strings.
 
 `js/ui/bottom-bar.js` belongs to [projects and storage](projects-and-storage.md).
 

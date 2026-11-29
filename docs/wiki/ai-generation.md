@@ -12,7 +12,7 @@ Sends prompts and images to a WebUI (A1111 or Forge) or ComfyUI server that the 
 - `js/ai/ai-management.js`: dispatches by API mode (`T2I`, `I2I`, `ai_rembg`, `ai_upscale`), runs `apiHeartbeat` and fills model lists. It creates `sdQueue` and `comfyuiQueue`, and has `existsWaitQueue`.
 - `js/ai/role/ai-roles.js`: `AI_ROLES`, the per-mode lists in `roles`, and `hasRole`. WebUI mode has Image2Prompt, ADetailer, prompt and seed roles that the ComfyUI list lacks. Only the ComfyUI list has Upscaler. Both have Text2Image, Image2Image and RemoveBG.
 - `js/ai/queue/task-queue.js`: `TaskQueue`; both queues run one task at a time. `js/ai/queue/spinner.js` shows progress.
-- `js/ai/sdwebui/`: endpoints and request data (`SDWebUIEndpoints`, `baseRequestData`), generation and background removal (`sdwebui-single-call-api.js`), and options, model lists, heartbeat and interrogate (`sdwebui-multi-call-api.js`).
+- `js/ai/sdwebui/`: endpoints and request data (`SDWebUIEndpoints`, `baseRequestData`), generation and background removal (`js/ai/sdwebui/sdwebui-single-call-api.js`), and options, model lists, heartbeat and interrogate (`js/ai/sdwebui/sdwebui-multi-call-api.js`).
 - `js/ai/ComfyUI/comfyui-management.js`: `ComfyUIEndpoints` and generation. `Comfyui_handle_process_queue` takes the enabled workflow for T2I, I2I, REMBG or Upscaler, checks its node types, fills in values and queues it.
 - `js/ai/ComfyUI/util/`: error and node helpers, and `ComfyUIWorkflowBuilder`.
 - `js/ai/ComfyUI/v2/`: the v2 workflow editor (`ComfyUIWorkflowEditor`, its tabs and window), its API helpers, and the workflow and object info repositories. Default workflows are in `js/ai/ComfyUI/v2/comfyui_workflow/`.

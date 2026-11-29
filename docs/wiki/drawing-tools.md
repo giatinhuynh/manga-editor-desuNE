@@ -34,7 +34,7 @@ The sidebar tools add text, speech bubbles, pen strokes, tones, image effects an
 
 ### Tone, effect and rough
 
-- `js/sidebar/tone/tone-manager.js`: `switchMangaTone` selects dot tone (`tone.js`), noise (`tone-noise.js`), snow (`snow-tone.js`), focus lines (`focusline.js`) or speed lines (`speedline.js`), all in the same folder.
+- `js/sidebar/tone/tone-manager.js`: `switchMangaTone` selects dot tone (`js/sidebar/tone/tone.js`), noise (`js/sidebar/tone/tone-noise.js`), snow (`js/sidebar/tone/snow-tone.js`), focus lines (`js/sidebar/tone/focusline.js`) or speed lines (`js/sidebar/tone/speedline.js`).
 - `js/sidebar/effect/effect-manager.js`: `switchMangaEffect`. Color to black and white is in `js/sidebar/effect/c2bw_tone.js`, and `C2CStart` is in `js/sidebar/effect/c2c.js`. Blend opens the [blend window](canvas-and-layers.md). GLFX filters are in [UI](ui-and-translations.md) files.
 - `js/sidebar/rough/rough_manager.js`: `RoughManager` makes a rough version of a supported shape.
 - `js/sidebar/rough/rough.js`: the minified library that defines `rough`. `index.html` loads it from here; a CDN tag for it is commented out.

@@ -13,7 +13,7 @@ Libraries and fonts loaded from CDNs need internet access, and the service worke
 
 ## Regenerate the SVG arrays
 
-Run the three `SvgBuilder.py` commands from `01_build/`. The commands are on [panels and templates](docs/wiki/panels-and-templates.md).
+Run the three `01_build/SvgBuilder.py` commands from `01_build/`. The commands are on [panels and templates](docs/wiki/panels-and-templates.md).
 
 ## Working rules
 
