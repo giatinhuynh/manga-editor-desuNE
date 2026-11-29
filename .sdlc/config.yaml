@@ -1,0 +1,4 @@
+# How the board checks a change. This site has no package.json and no build step.
+verify:
+  - name: syntax
+    command: test -f service-worker.js && find js service-worker.js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
